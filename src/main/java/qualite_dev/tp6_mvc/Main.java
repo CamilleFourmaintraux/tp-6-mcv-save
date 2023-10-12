@@ -16,8 +16,7 @@ public class Main extends Application{
 	}
 	
 	public void start(Stage stage) throws Exception{
-		Dice dice = new Dice(6);
-		TextView tv = new TextView(dice);
-		tv.show();
+		Dice d6 = new Dice(6);
+		new TextView(d6);
 	}
 }
