@@ -17,6 +17,7 @@ public class Dice extends Subject implements IDice{
 
 	public void setValue(int value) {
 		this.value = value;
+		notifyObservers(value);
 	}
 
 	public int getMaxSize(){
@@ -25,7 +26,7 @@ public class Dice extends Subject implements IDice{
 	
 	public int throwDice() {
 		int i = (int) (Math.random() * maxSize + 1);
-		notifyObservers(i);
+		this.setValue(i);
 		return i;
 	}
 	
