@@ -18,5 +18,9 @@ public class Dice {
 	public int throwDice(int size) {
 		return 0;
 	}
+
+	public String getMaxSize() {
+		return null;
+	}
 	
 }
