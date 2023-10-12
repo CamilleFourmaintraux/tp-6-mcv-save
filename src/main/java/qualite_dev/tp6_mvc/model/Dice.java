@@ -1,11 +1,12 @@
 package main.java.qualite_dev.tp6_mvc.model;
 
 public class Dice implements IDice{
-	int maxSize;
-	int value;
+	private int maxSize;
+	private int value;
 
-	public Dice(int value) {
-		this.value = value;
+	public Dice(int maxSize) {
+		this.maxSize = maxSize;
+		this.value = 1;
 	}
 
 	public int getValue() {
