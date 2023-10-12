@@ -17,7 +17,6 @@ public class TextView extends Stage implements IDiceView, Observer{
 	DiceController dc;
 
 	public TextView(Dice dice) {
-		super();
 		this.dice = dice;
 		this.dice.attach(this);
 		this.dc = new DiceController(dice);
