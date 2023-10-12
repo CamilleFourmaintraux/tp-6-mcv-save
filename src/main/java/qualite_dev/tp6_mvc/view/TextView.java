@@ -1,5 +1,7 @@
 package main.java.qualite_dev.tp6_mvc.view;
 
+//--module-path /home/public/javafx-sdk-17.0.2/lib --add-modules=javafx.controls
+
 import javafx.scene.Scene;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -7,8 +9,10 @@ import javafx.stage.Stage;
 //import fr.univlille.iutinfo.r304.utils.Subject;
 import main.java.qualite_dev.tp6_mvc.controller.DiceController;
 import main.java.qualite_dev.tp6_mvc.model.Dice;
+import main.utils.Observer;
+import main.utils.Subject;
 
-public class TextView extends Stage implements IDiceView{
+public class TextView extends Stage implements IDiceView, Observer{
 	Dice dice;
 	DiceController dc;
 
@@ -34,6 +38,18 @@ public class TextView extends Stage implements IDiceView{
 	@Override
 	public int getDisplayedValue() {
 		return Integer.parseInt(this.dc.getLabel().getText());
+	}
+
+	@Override
+	public void update(Subject subj) {
+		this.dc.getLabel().setText(""+dice.getValue());
+		
+	}
+
+	@Override
+	public void update(Subject subj, Object data) {
+		this.dc.getLabel().setText(""+dice.getValue());
+		
 	}
 	
 	/*@Override

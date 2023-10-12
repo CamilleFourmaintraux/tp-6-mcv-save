@@ -2,7 +2,6 @@ package main.java.qualite_dev.tp6_mvc.controller;
 
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import main.java.qualite_dev.tp6_mvc.model.Dice;
@@ -14,7 +13,7 @@ public class DiceController implements IDiceController{
 	public DiceController(Dice dice) {
 		super();
 		this.dice=dice;
-		this.label=new Label();
+		this.label=new Label(""+dice.getValue());
 		this.button=new Button("lancer dé "+this.dice.getMaxSize());
 		button.setOnAction(new EventHandler<ActionEvent>() {
             @Override
