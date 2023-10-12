@@ -1,6 +1,8 @@
 package main.java.qualite_dev.tp6_mvc.model;
 
-public class Dice implements IDice{
+import main.utils.Subject;
+
+public class Dice extends Subject implements IDice{
 	private int maxSize;
 	private int value;
 
@@ -23,7 +25,7 @@ public class Dice implements IDice{
 	
 	public int throwDice() {
 		int i = (int) (Math.random() * maxSize + 1);
-		//notifyObservers(i);
+		notifyObservers(i);
 		return i;
 	}
 	
