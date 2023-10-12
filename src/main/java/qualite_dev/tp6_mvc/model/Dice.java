@@ -30,4 +30,16 @@ public class Dice extends Subject implements IDice{
 		return i;
 	}
 	
+	public int throwDiceWithMultiplier(int m) {
+		int i = (int) (Math.random() * maxSize + 1);
+		this.setValue(i*m);
+		return i*m;
+	}
+	
+	public int throwDiceWithAdditionner(int a) {
+		int i = (int) (Math.random() * maxSize + 1);
+		this.setValue(i+a);
+		return i+a;
+	}
+	
 }
