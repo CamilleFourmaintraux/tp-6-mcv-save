@@ -22,7 +22,9 @@ public class Dice implements IDice{
 	}
 	
 	public int throwDice() {
-		return (int) (Math.random() * maxSize + 1);
+		int i = (int) (Math.random() * maxSize + 1);
+		//notifyObservers(i);
+		return i;
 	}
 	
 }
