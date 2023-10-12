@@ -7,7 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import main.java.qualite_dev.tp6_mvc.model.Dice;
 
-public class DiceController{
+public class DiceController implements IDiceController{
 	private Button button;
 	private Label label;
 	private Dice dice;
@@ -39,6 +39,10 @@ public class DiceController{
 	}
 	public void setDice(Dice dice) {
 		this.dice = dice;
+	}
+	@Override
+	public int throwDice() {
+		return this.dice.throwDice();
 	}
 	
 	

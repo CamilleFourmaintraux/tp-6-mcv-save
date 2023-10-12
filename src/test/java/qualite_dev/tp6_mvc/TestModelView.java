@@ -8,14 +8,14 @@ import org.junit.jupiter.api.Test;
 import javafx.application.Platform;
 import main.java.qualite_dev.tp6_mvc.model.Dice;
 import main.java.qualite_dev.tp6_mvc.model.IDice;
-import main.java.qualite_dev.tp6_mvc.view.ITextView;
+import main.java.qualite_dev.tp6_mvc.view.IDiceView;
 import main.java.qualite_dev.tp6_mvc.view.TextView;
 
 public class TestModelView {
     public static final double DELTA = 0.005;
 
     private IDice model;
-    private ITextView view;
+    private IDiceView view;
 
     @BeforeEach
 	public void setUp() {

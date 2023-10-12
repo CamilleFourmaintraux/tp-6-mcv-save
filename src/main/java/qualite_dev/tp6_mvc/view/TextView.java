@@ -8,7 +8,7 @@ import javafx.stage.Stage;
 import main.java.qualite_dev.tp6_mvc.controller.DiceController;
 import main.java.qualite_dev.tp6_mvc.model.Dice;
 
-public class TextView extends Stage{
+public class TextView extends Stage implements IDiceView{
 	Dice dice;
 	DiceController dc;
 
@@ -29,6 +29,11 @@ public class TextView extends Stage{
 		hboxLabels.getChildren().add(dc.getLabel());
 		Scene scene = new Scene(vbox,300,200);
 		this.setScene(scene);
+	}
+
+	@Override
+	public int getDisplayedValue() {
+		return Integer.parseInt(this.dc.getLabel().getText());
 	}
 	
 	/*@Override
