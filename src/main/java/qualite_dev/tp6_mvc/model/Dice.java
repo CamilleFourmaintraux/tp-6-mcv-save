@@ -25,7 +25,7 @@ public class Dice extends Subject implements IDice{
 	
 	public int throwDice() {
 		int i = (int) (Math.random() * maxSize + 1);
-		//notifyObservers(i);
+		notifyObservers(i);
 		return i;
 	}
 	
