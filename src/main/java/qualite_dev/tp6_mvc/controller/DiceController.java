@@ -4,6 +4,8 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import main.java.qualite_dev.tp6_mvc.model.Dice;
 
 public class DiceController implements IDiceController{
@@ -11,15 +13,24 @@ public class DiceController implements IDiceController{
 	private Label label;
 	private Dice dice;
 	public DiceController(Dice dice) {
-		super();
 		this.dice=dice;
 		this.label=new Label(""+dice.getValue());
 		this.button=new Button("lancer dé "+this.dice.getMaxSize());
 		button.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event) {
+            	dice.throwDice();
             }
         });
+		button.setOnKeyReleased(new EventHandler<KeyEvent>() {
+			@Override
+			public void handle(KeyEvent key) {
+				if(key.getCode() == KeyCode.D){
+					dice.throwDice();
+				}
+				
+			}
+		});
 	}
 	public Button getButton() {
 		return button;

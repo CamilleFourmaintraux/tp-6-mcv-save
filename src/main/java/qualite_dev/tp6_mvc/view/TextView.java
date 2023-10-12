@@ -19,6 +19,7 @@ public class TextView extends Stage implements IDiceView, Observer{
 	public TextView(Dice dice) {
 		super();
 		this.dice = dice;
+		this.dice.attach(this);
 		this.dc = new DiceController(dice);
 		this.generateView();
 	}
@@ -51,24 +52,5 @@ public class TextView extends Stage implements IDiceView, Observer{
 		this.dc.getLabel().setText(""+dice.getValue());
 		
 	}
-	
-	/*@Override
-	public void update(Subject subj) {
-		if(this.principal.getClass()==TextField.class) {
-			((TextField) this.principal).setText(""+model.getTemperature());
-		}else if(this.principal.getClass()==Slider.class) {
-			((Slider)this.principal).setValue(model.getTemperature());
-		}
-		
-	}
-
-	@Override
-	public void update(Subject subj, Object data) {
-		if(this.principal.getClass()==TextField.class) {
-			((TextField) this.principal).setText(""+model.getTemperature());
-		}else if(this.principal.getClass()==Slider.class) {
-			((Slider)this.principal).setValue(model.getTemperature());
-		}
-	}*/
 	
 }
