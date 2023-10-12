@@ -24,9 +24,5 @@ public class Dice implements IDice{
 	public int throwDice() {
 		return (int) (Math.random() * maxSize + 1);
 	}
-
-	public String getMaxSize() {
-		return null;
-	}
 	
 }
