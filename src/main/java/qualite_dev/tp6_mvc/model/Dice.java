@@ -1,6 +1,7 @@
 package main.java.qualite_dev.tp6_mvc.model;
 
-public class Dice {
+public class Dice implements IDice{
+	int maxSize;
 	int value;
 
 	public Dice(int value) {
@@ -14,9 +15,13 @@ public class Dice {
 	public void setValue(int value) {
 		this.value = value;
 	}
+
+	public int getMaxSize(){
+		return maxSize;
+	}
 	
-	public int throwDice(int size) {
-		return 0;
+	public int throwDice() {
+		return (int) (Math.random() * maxSize + 1);
 	}
 	
 }
